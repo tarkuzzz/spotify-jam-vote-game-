@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  --fond: light-dark(#fbf7ef, #17211d);
+  --texte: light-dark(#1b2a24, #f3efe4);
+  --doux: light-dark(#5a6861, #a9b8b0);
+  --ligne: light-dark(#8a958f, #6c7d74);
+  --action: light-dark(#14553f, #f2c14e);
+  --sur-action: light-dark(#ffffff, #17211d);
+  --erreur: light-dark(#a3271b, #ffa89c);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 18px/1.45 -apple-system, system-ui, sans-serif;
+}
+main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+}
+h1 { margin: 0 0 24px; font-size: 2rem; line-height: 1.15; overflow-wrap: anywhere; }
+h2 { margin: 40px 0 8px; font-size: 1rem; color: var(--doux); }
+p { margin: 0 0 12px; overflow-wrap: anywhere; }
+label { display: block; margin-bottom: 6px; font-weight: 600; }
+input {
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 20px;
+  padding: 0 16px;
+  border: 1px solid var(--ligne);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+#code { text-transform: uppercase; }
+button {
+  width: 100%;
+  min-height: 60px;
+  border: 2px solid var(--action);
+  border-radius: 10px;
+  background: var(--action);
+  color: var(--sur-action);
+  font: inherit;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+button.secondaire { background: transparent; color: var(--action); }
+button:active { opacity: .7; }
+button:disabled { opacity: .5; }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+#creer, #passer { margin-top: 16px; }
+#code-affiche { margin-bottom: 24px; font-size: 4rem; font-weight: 800; line-height: 1; }
+#boutons-vote { display: flex; gap: 12px; }
+#boutons-vote button { min-height: 96px; font-size: 1.5rem; }
+#message { color: var(--erreur); font-weight: 600; }
+#reconnexion, #vote-attente { color: var(--doux); }
+ul, ol { margin: 0 0 24px; padding: 0; }
+ul { list-style: none; }
+ol { padding-left: 1.6em; }
+li { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--ligne) 40%, transparent); overflow-wrap: anywhere; }

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Playlist de groupe</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <p id="message" role="alert" hidden></p>
+    <p id="reconnexion" role="status" hidden>Connexion au groupe…</p>
+
+    <section id="accueil">
+      <h1>Playlist de groupe</h1>
+      <label for="prenom">Ton prénom</label>
+      <input id="prenom" maxlength="20" autocomplete="given-name">
+      <form id="form-rejoindre">
+        <label for="code">Code de la partie</label>
+        <input id="code" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+        <button>Rejoindre</button>
+      </form>
+      <button id="creer" class="secondaire">Créer une partie</button>
+    </section>
+
+    <section id="attente" hidden>
+      <p>Code de la partie</p>
+      <p id="code-affiche"></p>
+      <form id="form-lancer" hidden>
+        <label for="nb-tours">Nombre de tours</label>
+        <input id="nb-tours" type="number" inputmode="numeric" min="1" max="20" value="3" required>
+        <button>Lancer la partie</button>
+      </form>
+      <p id="attente-hote" hidden>L'hôte va lancer la partie.</p>
+    </section>
+
+    <section id="proposition" hidden>
+      <h1 id="titre-tour"></h1>
+      <form id="form-proposer">
+        <label for="titre">Titre de la chanson</label>
+        <input id="titre" maxlength="100" autocomplete="off" required>
+        <button>Proposer</button>
+      </form>
+    </section>
+
+    <section id="vote" hidden>
+      <p id="vote-proposeur"></p>
+      <h1 id="vote-titre"></h1>
+      <div id="boutons-vote">
+        <button id="non" class="secondaire">Non</button>
+        <button id="oui">Oui</button>
+      </div>
+      <p id="vote-attente"></p>
+    </section>
+
+    <section id="resultat" hidden>
+      <p id="resultat-titre"></p>
+      <h1 id="resultat-texte"></h1>
+      <ul id="resultat-votes"></ul>
+      <button id="suivant">Continuer</button>
+    </section>
+
+    <section id="fin" hidden>
+      <h1>Chansons gardées</h1>
+      <ol id="gardees"></ol>
+      <p id="aucune">Aucune chanson gardée cette fois.</p>
+      <button id="nouvelle" class="secondaire">Nouvelle partie</button>
+    </section>
+
+    <button id="passer" class="secondaire" hidden>Passer ce tour</button>
+
+    <section id="groupe" hidden>
+      <h2>Joueurs</h2>
+      <ul id="joueurs"></ul>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
